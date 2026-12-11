@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compo Rugby — Téléchargement</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#0f1b2d;color:#e5e7eb;min-height:100vh}
+header{background:linear-gradient(135deg,#1e3a5f,#0f1b2d);border-bottom:3px solid #d62828;padding:28px 20px;text-align:center}
+header h1{font-size:30px;margin:0 0 6px;color:#fff;letter-spacing:.04em}
+header p{color:#9ca3af;margin:0;font-size:15px}
+main{max-width:920px;margin:0 auto;padding:24px 18px}
+.card{background:#1a2334;border:1px solid #374151;border-radius:12px;padding:20px;margin-bottom:18px}
+.card h2{margin:0 0 8px;font-size:20px;color:#fff;display:flex;align-items:center;gap:8px}
+.card h2 .ico{font-size:26px}
+.card p{color:#cbd5e1;line-height:1.55;margin:6px 0}
+.btn{display:inline-block;background:#3b82f6;color:#fff;text-decoration:none;padding:13px 24px;border-radius:9px;font-weight:700;font-size:17px;margin:8px 8px 4px 0;text-align:center}
+.btn:hover{filter:brightness(1.12)}
+.btn.win{background:#0e7ae8}
+.btn.lin{background:#f59e0b;color:#1f2937}
+.small{font-size:12px;color:#8ca0b8;margin-top:6px}
+code{background:#111827;padding:2px 6px;border-radius:5px;font-size:13px}
+.steps{background:#111827;border-radius:9px;padding:14px 18px;margin-top:10px}
+.steps li{margin:7px 0;color:#d1d5db;line-height:1.5}
+.alert{background:#3d2a12;border:1px solid #a16a1a;border-left:5px solid #f59e0b;border-radius:9px;padding:12px 16px;margin-bottom:18px;color:#fde68a;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏉 Compo Rugby</h1>
+  <p>Créez votre composition d'équipe, ajoutez les photos, et générez la vidéo, le GIF et l'affiche.</p>
+</header>
+<main>
+  <div class="card">
+    <h2><span class="ico">⬇</span> Téléchargez l'application</h2>
+    <p>Choisissez la version pour votre ordinateur. Aucune installation n'est nécessaire : lancez le fichier et c'est parti.</p>
+    <div>
+      <a class="btn win" href="https://nuage03.apps.education.fr/index.php/s/DTCHLaKGgHFAxSF" target="_blank" rel="noopener">🪟 Windows — CompoRugby.exe</a>
+      <a class="btn lin" href="https://nuage03.apps.education.fr/index.php/s/K3WmqwL2LnRDfqn" target="_blank" rel="noopener">🐧 Linux — CompoRugby.AppImage</a>
+    </div>
+    <div class="small">Windows : fichier .exe (env. 155 Mo) · Linux : AppImage (env. 220 Mo) — téléchargés depuis le Nuage (nuage.apps.education.fr).</div>
+  </div>
+
+  <div class="alert">🔗 Les fichiers sont hébergés sur le <strong>Nuage</strong> (apps.education.fr). Si un lien ne fonctionne plus, le partage a peut-être expiré.</div>
+
+  <div class="card">
+    <h2><span class="ico">📋</span> Comment ça marche ?</h2>
+    <div class="steps">
+      <ol>
+        <li>Lancez l'application en ouvrant le fichier téléchargé.</li>
+        <li>Renseignez les <strong>prénoms et noms</strong> des joueurs (ressortis tout seuls au démarrage).</li>
+        <li>Mettez une <strong>photo</strong> par joueur dans le dossier <code>photos/</code> à côté du programme, nommée <code>prenom_nom.jpg</code>.</li>
+        <li>Choisissez votre <strong>logo</strong> et l'<strong>image de fond</strong> (dossier <code>fonds/</code>).</li>
+        <li>Mettez une <strong>musique</strong> dans le dossier <code>musiques/</code> (facultatif).</li>
+        <li>Cliquez <strong>🎬 Enregistrer</strong> : l'application génère la <strong>vidéo (MP4)</strong>, le <strong>GIF</strong> et l'<strong>affiche (JPG)</strong>.</li>
+      </ol>
+    </div>
+    <p class="small">💡 Astuce : gardez le dossier entier à côté de l'application, les photos et la musique sont chargées automatiquement.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="ico">❓</span> Aide rapide</h2>
+    <p><strong>Windows</strong> : double-cliquez sur <code>CompoRugby.exe</code>. Si Windows affiche « Protégé par votre PC », cliquez sur <em>Plus d'infos</em> puis <em>Exécuter quand même</em>.</p>
+    <p><strong>Linux</strong> : ouvrez le terminal dans le dossier puis <code>chmod +x CompoRugby.AppImage</code> et <code>./CompoRugby.AppImage</code>. Le dossier doit être en lecture/écriture pour enregistrer les vidéos.</p>
+    <p class="small">Les vidéos exportées sont enregistrées dans le dossier <code>videos/</code> à côté du programme.</p>
+  </div>
+
+  <div class="card" style="text-align:center;color:#8ca0b8;font-size:13px">
+    Application de bureau — fonctionne hors ligne, avec vos photos et votre musique.
+  </div>
+</main>
+</body>
+</html>

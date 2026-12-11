@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutoriel — Compo Rugby (installer, photos, utiliser)</title>
+<meta name="description" content="Tutoriel complet Compo Rugby : installer sur Windows et Linux, créer le dossier photos, remplir la composition, lancer la présentation et exporter la vidéo.">
+<style>
+  :root{
+    --rugby:#b91c1c; --rugby-fonce:#7f1d1d; --rugby-clair:#fef2f2;
+    --bleu:#1a6fb5; --bleu-fonce:#0f4c81; --bleu-clair:#e8f2fb;
+    --gris:#64748b; --gris-clair:#f1f5f9; --bord:#cbd5e1;
+    --ok:#16a34a; --danger:#b91c1c; --orange:#f97316; --violet:#7c3aed;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:#f8fafc;color:#1e293b;line-height:1.6;padding:28px 20px 60px}
+  .wrap{max-width:880px;margin:0 auto}
+
+  header{display:flex;align-items:center;gap:16px;margin-bottom:10px;flex-wrap:wrap}
+  header .logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--rugby),var(--rugby-fonce));display:flex;align-items:center;justify-content:center;font-size:30px;flex:none;box-shadow:0 4px 12px rgba(185,28,28,.3)}
+  header h1{font-size:26px;color:#0f172a;letter-spacing:-.01em}
+  header small{display:block;color:var(--gris);font-weight:400;font-size:14px}
+  header .topbtn{margin-left:auto;background:var(--bleu);color:#fff;padding:10px 16px;border-radius:9px;text-decoration:none;font-weight:600;font-size:14.5px;box-shadow:0 2px 6px rgba(26,111,181,.3)}
+  header .topbtn:hover{background:var(--bleu-fonce);text-decoration:none}
+  .crumbs{max-width:880px;margin:0 auto 20px;font-size:14px;color:var(--gris)}
+  .crumbs a{color:var(--bleu);text-decoration:none}
+  .crumbs a:hover{text-decoration:underline}
+
+  .toc{background:#fff;border:1px solid var(--bord);border-radius:12px;padding:18px 22px;margin-bottom:26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .toc b{display:block;margin-bottom:8px;color:#0f172a;font-size:15px}
+  .toc a{display:inline-block;margin:3px 10px 3px 0;color:var(--bleu);text-decoration:none;font-size:14.5px}
+  .toc a:hover{text-decoration:underline}
+
+  .block{background:#fff;border:1px solid var(--bord);border-radius:14px;padding:26px 28px;margin-bottom:26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .block h2{font-size:21px;color:var(--bleu-fonce);display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .block h2 .num{background:var(--bleu);color:#fff;width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:none;font-weight:700}
+  .block h2.rugby .num{background:var(--rugby)}
+  .block .lead{color:var(--gris);margin-bottom:18px;font-size:15.5px}
+  .block h3{font-size:16.5px;margin:22px 0 8px;color:#0f172a}
+  .block h3:first-of-type{margin-top:6px}
+
+  .step{position:relative;padding:0 0 6px 52px;margin-bottom:18px}
+  .step .badge{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--gris-clair);color:var(--bleu-fonce);border:2px solid var(--bleu);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+  .step b.t{display:block;font-size:15.5px;margin-bottom:3px}
+  .step p,.step li{font-size:15px;color:#334155}
+  .step ul{padding-left:20px;margin:6px 0}
+  .step li{margin:3px 0}
+
+  code{background:var(--gris-clair);border:1px solid var(--bord);border-radius:5px;padding:1px 6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;color:#0f172a}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:9px;padding:14px 16px;overflow-x:auto;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+  pre .c{color:#64748b}
+  pre .k{color:#7dd3fc}
+  .cmd-tab{background:#1e293b;border-radius:9px 9px 0 0;padding:10px 16px;color:#94a3b8;font-size:12px;letter-spacing:.03em;margin:18px 0 0}
+
+  .tip{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid var(--bleu);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:14.5px;color:#0c4a6e}
+  .warn{background:#fff7ed;border:1px solid #fed7aa;border-left:5px solid var(--orange);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:14.5px;color:#7c2d12}
+  .good{background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid var(--ok);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:14.5px;color:#14532d}
+  .tip b,.warn b,.good b{font-weight:700}
+
+  .tree{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:#0f172a;color:#e2e8f0;border-radius:9px;padding:16px 18px;line-height:1.7;overflow-x:auto;margin:10px 0}
+  .tree .h{color:#7dd3fc;font-weight:600}
+  .tree .c{color:#64748b}
+  .tree .hlt{color:#fbbf24}
+
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bord)}
+  th{background:var(--gris-clair);font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--gris)}
+  td:first-child{font-weight:600;color:var(--bleu-fonce);white-space:nowrap}
+
+  .btnback{display:inline-block;margin-top:6px;background:var(--bleu);color:#fff;padding:10px 18px;border-radius:9px;text-decoration:none;font-weight:600;font-size:15px}
+  .btnback:hover{background:var(--bleu-fonce)}
+  footer{max-width:880px;margin:0 auto;color:var(--gris);font-size:13px;border-top:1px solid var(--bord);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="crumbs"><a href="index.html">← Retour à la page de téléchargement</a></div>
+<div class="wrap">
+
+<header>
+  <div class="logo">🏉</div>
+  <div>
+    <h1>Tutoriel Compo Rugby</h1>
+    <small>Installer — créer le dossier photos — remplir la composition — présenter et exporter</small>
+  </div>
+  <a class="topbtn" href="index.html">⬇ Télécharger</a>
+</header>
+
+<nav class="toc">
+  <b>Sommaire</b>
+  <a href="#installe">1. Installer</a>
+  <a href="#photos">2. Créer le dossier photos</a>
+  <a href="#remplir">3. Remplir la composition</a>
+  <a href="#presenter">4. Lancer la présentation</a>
+  <a href="#exporter">5. Exporter vidéo / affiche</a>
+</nav>
+
+<!-- ============ 1. INSTALLER ============ -->
+<div class="block" id="installe">
+  <h2 class="rugby"><span class="num">1</span> Installer l'application</h2>
+  <p class="lead">Compo Rugby fonctionne sous Windows, Debian/Ubuntu (Linux) et toutes les
+  distributions compatibles AppImage. La version <b>portable</b> Windows et l'<b>AppImage</b> ne
+  s'installent pas : on décompresse (ou autorise) le fichier et on le lance.</p>
+
+  <h3>🪟 Windows — décompresser et lancer</h3>
+  <div class="step"><div class="badge">1</div><b class="t">Téléchargez le fichier</b>
+    <p>Récupérez <code>CompoRugby-Windows-Portable.zip</code> depuis la page d'accueil.</p></div>
+  <div class="step"><div class="badge">2</div><b class="t">Extrayez l'archive</b>
+    <p>Cliquez <b>droit</b> sur le fichier → <b>« Extraire tout »</b>. Windows crée le dossier
+    <code>CompoRugby-Windows-Portable</code>.</p></div>
+  <div class="step"><div class="badge">3</div><b class="t">Ouvrez le dossier et lancez</b>
+    <p>Ouvrez le dossier puis <b>double-cliquez</b> sur <code>CompoRugby.exe</code>.
+    L'application démarre.</p>
+    <ul>
+      <li>Pas de mot de passe, pas d'installation système.</li>
+      <li>Windows peut afficher « Programme non reconnu » → cliquez <b>« Informations complémentaires » → « Exécuter quand même »</b> (le fichier est signé, c'est sans danger).</li>
+    </ul></div>
+  <div class="tip">💡 <b>Pour un accès rapide :</b> cliquez <b>droit</b> sur <code>CompoRugby.exe</code> →
+  <b>« Épingler à la barre des tâches »</b> pour le lancer en un clic depuis Windows.
+  La structure des dossiers est identique sous Linux — vous pouvez passer l'application d'un PC à l'autre.</div>
+
+  <h3>🐧 Linux — deux méthodes</h3>
+  <p style="font-size:15px;color:#334155">Choisissez <b>ou le paquet .deb</b> (recommandé sur Debian / Ubuntu)
+  <b>ou l'AppImage</b> (toutes distributions).</p>
+
+  <p class="cmd-tab">MÉTHODE COMMANDE — Terminal</p>
+  <pre><span class="c"># ----- Le paquet .deb -----</span>
+<span class="k">cd</span> Téléchargements
+<span class="k">sudo</span> dpkg -i CompoRugby.deb
+<span class="c"># si des dépendances manquent :</span>
+<span class="k">sudo</span> apt --fix-broken install
+
+<span class="c"># ----- OU l'AppImage -----</span>
+<span class="k">chmod</span> +x CompoRugby.AppImage    <span class="c"># rendre exécutable</span>
+./CompoRugby.AppImage             <span class="c"># lancer</span></pre>
+
+  <p class="cmd-tab">MÉTHODE CLASSIQUE — sans terminal</p>
+  <pre><span class="c"># ---- Le paquet .deb ----</span>
+➜ Double-cliquez sur CompoRugby.deb
+➜ Le Centre d'applications s'ouvre → « Installer »
+➜ Mot de passe administrateur
+
+<span class="c"># ---- OU l'AppImage ----</span>
+➜ Clic <span class="c">droit</span> sur CompoRugby.AppImage
+➜ « Propriétés » → onglet « Permissions »
+➜ Cochez « Autoriser l'exécution »
+➜ Fermez puis double-cliquez sur le fichier</pre>
+
+  <div class="good">✔ Après l'installation du <b>.deb</b>, l'application apparaît dans le menu
+  Applications sous « Compo Rugby ». Avec l'<b>AppImage</b>, vous lancez simplement le fichier
+  téléchargé.</div>
+  <div class="tip">💡 Pour le <b>.deb</b>, les fichiers modifiables (photos, compositions, sorties) sont
+  automatiquement créés dans votre dossier personnel <code>~/CompoRugby</code>. Avec la version
+  <b>portable</b> ou l'<b>AppImage</b>, ils restent à côté de l'application.</div>
+</div>
+
+<!-- ============ 2. CREER LE DOSSIER PHOTOS ============ -->
+<div class="block" id="photos">
+  <h2 class="rugby"><span class="num">2</span> Créer le dossier photos</h2>
+  <p class="lead">L'application lit automatiquement vos photos dans un dossier <code>photos/</code>.
+  Ce dossier est créé <b>tout seul</b> au premier lancement — votre travail consiste à y déposer les
+  images des joueurs, avec un nom bien précis.</p>
+
+  <h3>Où se trouve le dossier photos ?</h3>
+  <p style="font-size:15px;color:#334155">Il dépend de la version installée :</p>
+  <table>
+    <tr><th>Version</th><th>Emplacement du dossier photos</th></tr>
+    <tr><td>Windows portable</td><td>dans le dossier de l'appli : <code>CompoRugby-Windows-Portable\photos\</code></td></tr>
+    <tr><td>AppImage</td><td>à côté du fichier <code>.AppImage</code> → <code>photos/</code></td></tr>
+    <tr><td>Paquet .deb</td><td>dans votre dossier personnel : <code>~/CompoRugby/photos/</code></td></tr>
+  </table>
+
+  <h3>Règle de nommage des fichiers (IMPORTANT)</h3>
+  <p style="font-size:15px;color:#334155">Chaque photo doit s'appeler <b>prénom_nom.jpg</b> :
+  minuscules, sans accent, le prénom et le nom reliés par un <b>tiret bas</b> <code>_</code>.</p>
+  <div class="tree">
+    <span class="h">photos/</span>
+    ├── <span class="hlt">antoine_dupont.jpg</span>   <span class="c">← affiché pour « Antoine Dupont »</span>
+    ├── <span class="hlt">maxime_lucu.jpg</span>      <span class="c">← affiché pour « Maxime Lucu »</span>
+    └── <span class="hlt">thomas_ramos.png</span>     <span class="c">← .png et .webp acceptés aussi</span>
+  </div>
+  <table>
+    <tr><th>Règle</th><th>Exemple</th></tr>
+    <tr><td>Minuscules</td><td><code>antoine_dupont.jpg</code> ✅ — <code>Antoine_Dupont.JPG</code> ⚠️ (toléré mais à éviter)</td></tr>
+    <tr><td>Sans accents</td><td><code>jerome_guillot.jpg</code> ✅ — <code>jérôme_guillot.jpg</code> ❌</td></tr>
+    <tr><td>Tiret bas entre les 2 mots</td><td><code>antoine_dupont.jpg</code> ✅ — <code>antoine dupont.jpg</code> ❌</td></tr>
+    <tr><td>Formats acceptés</td><td><code>.jpg</code> <code>.jpeg</code> <code>.png</code> <code>.webp</code></td></tr>
+  </table>
+  <div class="good">✔ La correspondance <b>ignore</b> majuscules, accents, tirets et underscores :
+  <code>Antoine_Dupont.jpg</code> ou <code>antoine.dupont.jpg</code> reconnaîtront bien « Antoine Dupont ».</div>
+  <div class="tip">💡 <b>Raccourci malin :</b> après avoir laissé le prénom et le nom d'un joueur, cliquez
+  sur <b>« Remplir depuis les photos »</b> : l'application <b>devine automatiquement</b> les joueurs
+  d'après les fichiers du dossier photos. C'est le moyen le plus rapide de monter toute l'équipe.</div>
+  <div class="warn">⚠️ Préférez des photos <b>carrées</b> (ex. 400×400) : elles sont affichées en rond
+  et recadrées de façon uniforme. Un joli portrait net de face rend une composition plus belle.</div>
+</div>
+
+<!-- ============ 3. REMPLIR ============ -->
+<div class="block" id="remplir">
+  <h2 class="rugby"><span class="num">3</span> Remplir la composition</h2>
+  <p class="lead">Vingt-trois lignes correspondent aux 23 maillots : avants (1 à 8), trois-quarts
+  (9 à 15) et remplaçants (16 à 23). Les postes sont déjà pré-remplis par l'application.</p>
+
+  <div class="step"><div class="badge">1</div><b class="t">Équipe et couleurs</b>
+    <p>En haut de l'éditeur, renseignez le <b>nom de l'équipe</b>, le <b>sous-titre</b>, la
+    <b>couleur principale</b> (maillot) et la <b>couleur des numéros</b>.</p></div>
+  <div class="step"><div class="badge">2</div><b class="t">Un joueur par ligne</b>
+    <p>Dans le tableau, saisissez <b>prénom</b> et <b>nom</b>. La colonne « Fichier photo » affiche le
+    nom de fichier attendu, et une coche ✔ / ✗ vous dit si la photo a été trouvée.</p></div>
+  <div class="step"><div class="badge">3</div><b class="t">Capitaine (facultatif)</b>
+    <p>Cochez la colonne <b>Cap</b> d'un seul joueur pour afficher le badge « CAP » sur sa photo.</p></div>
+  <div class="step"><div class="badge">4</div><b class="t">Image de fond</b>
+    <p>Dans le menu <b>« Image de fond »</b>, choisissez une image déposée dans le dossier
+    <code>fonds/</code> (vos logos par exemple), ou laissez <b>(fond uni)</b> pour une couleur simple.</p></div>
+  <div class="step"><div class="badge">5</div><b class="t">Sauvegarder la composition</b>
+    <p>Donnez un nom (ex. <code>Match J12</code>) puis cliquez <b>« 💾 Enregistrer »</b>. Pour la
+    retrouver plus tard : sélectionnez-la dans la liste et cliquez <b>« 📂 Charger »</b>.</p></div>
+
+  <div class="tip">💡 Pensez à <b>enregistrer régulièrement</b>. L'état est aussi gardé
+  automatiquement sur votre PC entre deux lancements.</div>
+</div>
+
+<!-- ============ 4. PRESENTER ============ -->
+<div class="block" id="presenter">
+  <h2 class="rugby"><span class="num">4</span> Lancer la présentation</h2>
+  <p class="lead">Une fois l'équipe complète, cliquez sur <b>« ▶ Lancer la présentation »</b> : l'écran
+  passe en <b>plein écran</b>, parfait pour une vidéoprojection au stade.</p>
+
+  <p>La présentation déroule l'équipe dans l'ordre classique du rugby :</p>
+  <table>
+    <tr><th>Étape</th><th>Joueurs affichés</th></tr>
+    <tr><td>1</td><td>Première ligne (1·2·3)</td></tr>
+    <tr><td>2</td><td>Deuxième ligne (4·5)</td></tr>
+    <tr><td>3</td><td>Troisième ligne (6·8·7)</td></tr>
+    <tr><td>4</td><td>Demi de mêlée & ouvreur (9·10)</td></tr>
+    <tr><td>5</td><td>Centres (12·13)</td></tr>
+    <tr><td>6</td><td>Ailiers & arrière (11·15·14)</td></tr>
+    <tr><td>7 & 8</td><td>Remplaçants (16-19 puis 20-23)</td></tr>
+    <tr><td>Fin</td><td>Toute l'équipe d'un bloc, sans photos, pour une image claire</td></tr>
+  </table>
+
+  <h3>Raccourcis clavier / souris pendant la présentation</h3>
+  <table>
+    <tr><th>Touche</th><th>Action</th></tr>
+    <tr><td>Espace / → / Entrée / clic</td><td>Étape suivante</td></tr>
+    <tr><td>← / Retour arrière</td><td>Étape précédente</td></tr>
+    <tr><td>A</td><td>Lecture automatique (défilement toutes les 4 s) — re-appuyez pour arrêter</td></tr>
+    <tr><td>Échap</td><td>Quitter la présentation</td></tr>
+  </table>
+</div>
+
+<!-- ============ 5. EXPORTER ============ -->
+<div class="block" id="exporter">
+  <h2 class="rugby"><span class="num">5</span> Exporter : vidéo, GIF et affiche</h2>
+  <p class="lead">Trois façons de récupérer votre composition sous forme de fichier prêt à diffuser
+  ou à envoyer sur les réseaux.</p>
+
+  <h3>🎬 Enregistrer une vidéo (MP4 + GIF)</h3>
+  <ol class="step" style="list-style:none;padding-left:0">
+    <li style="margin-bottom:10px"><b>1.</b> Choisissez une musique dans le menu <b>« Musique de la vidéo »</b>
+    (déposez vos morceaux <code>.mp3</code> dans le dossier <code>musiques/</code>).</li>
+    <li style="margin-bottom:10px"><b>2.</b> Cliquez <b>« 🎬 Enregistrer la vidéo »</b> : l'application
+    lance la présentation et défile toute la séquence automatiquement (~10 s).</li>
+    <li><b>3.</b> Le message <b>« ✔ Vidéos enregistrées dans le dossier videos »</b> confirme la fin.</li>
+  </ol>
+  <p style="font-size:15px;color:#334155">Vous obtenez deux fichiers dans le dossier <code>videos/</code> :
+  <code>nom.mp4</code> (avec la musique intégrée si vous en avez choisi une) et <code>nom.gif</code>
+  (animation légère).</p>
+
+  <h3>🖼️ Exporter l'affiche (JPG)</h3>
+  <p style="font-size:15px;color:#334155">Cliquez <b>« 🖼️ Exporter l'affiche »</b> pour créer une image
+  <b>portrait</b> de la composition complète, idéale à imprimer ou à partager.</p>
+
+  <div class="good">✔ Tous vos fichiers de sortie (vidéos, GIF, affiches) sont enregistrés dans le
+  dossier <code>videos/</code>, à côté de l'application (ou dans <code>~/CompoRugby/videos</code> pour
+  le .deb).</div>
+  <div class="tip">💡 Ajoutez <b>toujours</b> une musique ambitieuse pour une présentation plus
+  vivante. Retrouvez des sons libres de droits sur
+  <a href="https://pixabay.com/fr/music/" target="_blank" rel="noopener" style="color:var(--bleu)">Pixabay Music ↗</a>.</div>
+</div>
+
+<a class="btnback" href="index.html">← Retour à la page de téléchargement</a>
+<footer>Compo Rugby — relire l'étape 2 si vos photos ne s'affichent pas : le plus souvent, c'est une
+question de nom de fichier (minuscules, sans accent, tiret bas).</footer>
+
+</div>
+</body>
+</html>
